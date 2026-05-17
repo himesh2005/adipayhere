@@ -1,0 +1,392 @@
+.stage {
+  position: relative;
+  width: 100vw;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background:
+    radial-gradient(1100px 700px at 80% -10%, #ffd0e0 0%, transparent 60%),
+    radial-gradient(900px 600px at 0% 110%, #ffc6d8 0%, transparent 60%),
+    linear-gradient(180deg, #fff3f7 0%, #ffe1ec 60%, #fdc8d8 100%);
+}
+
+.content {
+  position: relative;
+  z-index: 5;
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.5rem, 4vw, 4rem);
+}
+
+.headline-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.25rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: #c2185b;
+  opacity: 0.85;
+  text-align: center;
+}
+
+.headline {
+  font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.7rem, 5.4vw, 4.6rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #3b0a25;
+  text-align: center;
+  margin: 0 auto;
+}
+
+.headline .line {
+  display: block;
+  text-align: center;
+}
+
+.headline .name {
+  background: linear-gradient(135deg, #ff3d77 0%, #ff8aaa 50%, #ff3d77 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 700;
+}
+
+.headline .accent {
+  color: #b3134b;
+  font-weight: 500;
+}
+
+.subnote {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: clamp(0.9rem, 1.4vw, 1.15rem);
+  color: #8a1f4a;
+  letter-spacing: 0.02em;
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  opacity: 0.92;
+}
+
+.heart-tiny {
+  color: #ff3d77;
+  font-size: 0.9em;
+  animation: beat 1.6s ease-in-out infinite;
+  display: inline-block;
+  transform-origin: center;
+}
+
+.heart-inline {
+  display: inline-block;
+  color: #e6194b;
+  animation: beat 1.2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  20% { transform: scale(1.25); }
+  40% { transform: scale(0.95); }
+  60% { transform: scale(1.15); }
+}
+
+/* Peeking cat — circular photo bubble above the headline */
+.peek-cat-wrap {
+  position: absolute;
+  top: -150px;
+  right: -110px;
+  width: clamp(150px, 18vw, 230px);
+  height: clamp(150px, 18vw, 230px);
+  pointer-events: none;
+  z-index: 6;
+}
+
+.peek-cat-bubble {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: visible;
+  transform-origin: top center;
+}
+
+.peek-cat-bubble img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 5px solid #fff;
+  box-shadow:
+    0 12px 28px rgba(190, 35, 95, 0.32),
+    0 0 0 4px rgba(255, 125, 165, 0.35);
+  background: #fff;
+}
+
+.peek-heart {
+  position: absolute;
+  bottom: -6px;
+  right: -4px;
+  font-size: 2rem;
+  color: #ff3d77;
+  text-shadow: 0 2px 6px rgba(190, 35, 95, 0.4);
+  animation: beat 1.4s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* ---------- Love strip (inline middle row) ---------- */
+.love-strip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 0.6rem;
+  width: 100%;
+  max-width: 520px;
+}
+
+.love-hearts-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  color: #ff3d77;
+}
+
+.strip-heart {
+  font-size: 1.15rem;
+  display: inline-block;
+  filter: drop-shadow(0 2px 4px rgba(190, 35, 95, 0.35));
+}
+
+.strip-heart.big {
+  font-size: 1.7rem;
+  color: #e6194b;
+}
+
+.love-cats-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+  flex-wrap: wrap;
+  margin-top: 0.4rem;
+}
+
+.strip-cat {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  filter: drop-shadow(0 10px 16px rgba(120, 30, 70, 0.22));
+}
+
+.strip-cat img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 3px rgba(255, 125, 165, 0.35);
+  background: #fff;
+  display: block;
+}
+
+.strip-cat-caption {
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #5b0a32;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+  box-shadow: 0 3px 8px rgba(180, 30, 80, 0.18);
+}
+
+.love-tagline {
+  margin-top: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #b3134b;
+  letter-spacing: 0.05em;
+  text-transform: lowercase;
+  opacity: 0.9;
+}
+
+/* Floating garden (hearts + roses) */
+.garden {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.float-item {
+  position: absolute;
+  bottom: 0;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 6px 10px rgba(180, 30, 80, 0.25));
+}
+
+/* Sparkles */
+.sparkles {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sparkle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #ffd6e7 60%, rgba(255, 214, 231, 0) 100%);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.9);
+}
+
+/* Meme cats — real photos in a soft heart-pink frame */
+.meme-cats {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.meme-cat {
+  position: absolute;
+  width: 130px;
+  height: 130px;
+}
+
+.meme-cat-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 26px;
+  border: 4px solid #fff;
+  box-shadow:
+    0 10px 18px rgba(120, 30, 70, 0.22),
+    0 0 0 3px rgba(255, 125, 165, 0.35);
+  background: #fff;
+}
+
+.meme-cat .caption {
+  position: absolute;
+  bottom: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #5b0a32;
+  background: rgba(255, 255, 255, 0.88);
+  padding: 4px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 10px rgba(180, 30, 80, 0.18);
+}
+
+/* Desktop / tablet positions — six corners + middle sides */
+.meme-cat--tl { top:  8%; left:  5%; width: 130px; height: 130px; }
+.meme-cat--tr { top: 12%; right: 8%; width: 130px; height: 130px; }
+.meme-cat--bl { bottom: 12%; left: 6%; width: 140px; height: 140px; }
+.meme-cat--br { bottom: 14%; right: 5%; width: 130px; height: 130px; }
+.meme-cat--ml { top: 46%; left: 2%; width: 130px; height: 130px; }
+.meme-cat--mr { top: 48%; right: 2%; width: 130px; height: 130px; }
+
+/* Tablets — tighten corners, drop the middle row so it can't crash the text */
+@media (max-width: 900px) {
+  .peek-cat-wrap {
+    width: 110px;
+    height: 110px;
+    top: -90px;
+    right: -10px;
+  }
+  .meme-cat--ml,
+  .meme-cat--mr { display: none; }
+  .meme-cat--tl { top: 4%; left: 3%; width: 96px; height: 96px; }
+  .meme-cat--tr { top: 6%; right: 3%; width: 96px; height: 96px; }
+  .meme-cat--bl { bottom: 6%; left: 3%; width: 100px; height: 100px; }
+  .meme-cat--br { bottom: 8%; right: 3%; width: 96px; height: 96px; }
+  .meme-cat-img { border-radius: 20px; border-width: 3px; }
+  .meme-cat .caption { font-size: 0.7rem; padding: 3px 9px; bottom: -14px; }
+}
+
+/* Phones — keep only the four corner cats, even smaller, tucked tight */
+@media (max-width: 600px) {
+  .headline-wrap { gap: 0.9rem; padding: 0 0.5rem; }
+  .headline { font-size: clamp(1.55rem, 7vw, 2.4rem); line-height: 1.22; }
+  .subnote { font-size: 0.82rem; gap: 0.4rem; }
+  .eyebrow { font-size: 0.7rem; letter-spacing: 0.32em; }
+
+  /* Centered above the eyebrow, in-flow with the headline */
+  .peek-cat-wrap {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    top: auto;
+    right: auto;
+    margin: 0 auto -0.4rem auto;
+    order: -1;
+  }
+
+  /* Love strip shrinks for phones */
+  .love-strip { gap: 0.7rem; max-width: 100%; }
+  .love-cats-row { gap: 0.9rem; }
+  .strip-cat { width: 68px; height: 68px; }
+  .strip-cat img { border-radius: 16px; border-width: 2.5px; }
+  .strip-cat-caption { font-size: 0.58rem; bottom: -10px; padding: 2px 6px; }
+  .strip-heart { font-size: 1rem; }
+  .strip-heart.big { font-size: 1.4rem; }
+  .love-tagline { font-size: 0.72rem; }
+
+  .meme-cat--tl { top: 2%; left: 2%; width: 72px; height: 72px; }
+  .meme-cat--tr { top: 2%; right: 2%; width: 72px; height: 72px; }
+  .meme-cat--bl { bottom: 3%; left: 2%; width: 78px; height: 78px; }
+  .meme-cat--br { bottom: 3%; right: 2%; width: 72px; height: 72px; }
+  .meme-cat-img { border-radius: 16px; border-width: 2.5px; }
+  .meme-cat .caption {
+    font-size: 0.62rem;
+    padding: 2px 7px;
+    bottom: -11px;
+    letter-spacing: 0.02em;
+  }
+}
+
+/* Very narrow phones (≤360px Android) — even tighter, only two corner cats */
+@media (max-width: 380px) {
+  .headline { font-size: 1.45rem; }
+  .meme-cat--tr,
+  .meme-cat--bl { display: none; }
+  .meme-cat--tl { width: 64px; height: 64px; }
+  .meme-cat--br { width: 64px; height: 64px; }
+}
