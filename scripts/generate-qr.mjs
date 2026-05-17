@@ -11,7 +11,7 @@ const ROOT = path.resolve(__dirname, '..')
 // QR_URL env var so this script is reusable after each redeploy.
 //   node scripts/generate-qr.mjs https://hey-adi.vercel.app
 const TARGET_URL =
-  process.argv[2] || process.env.QR_URL || 'https://hey-adi.vercel.app/'
+  process.argv[2] || process.env.QR_URL || 'https://adipayhere.vercel.app/'
 
 const OUT_PNG = path.join(ROOT, 'gpay-qr.png')
 const OUT_SVG = path.join(ROOT, 'gpay-qr.svg')
